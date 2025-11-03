@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Promoção na Farmácia</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    label { display: block; margin-top: 10px; }
+    #resultado { margin-top: 20px; font-weight: bold; color: green; }
+  </style>
+</head>
+<body>
+  <h2>Promoção na Farmácia</h2>
+
+  <form id="formFarmacia">
+    <label>Medicamento:
+      <input type="text" id="medicamento" required>
+    </label>
+
+    <label>Preço unitário (R$):
+      <input type="number" id="preco" step="0.01" required>
+    </label>
+
+    <button type="submit">Calcular Promoção</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    // Captura o formulário
+    const form = document.getElementById('formFarmacia');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); 
+      const medicamento = document.getElementById('medicamento').value;
+      const preco = parseFloat(document.getElementById('preco').value);
+
+      if (isNaN(preco) || preco <= 0) {
+        alert('Digite um preço válido!');
+        return;
+      }
+
+      const total = preco * 2;
+      const desconto = total - Math.floor(total); 
+      const totalComDesconto = total - desconto;
+
+      const resultado = document.getElementById('resultado');
+      resultado.textContent = `Promoção de ${medicamento}. Leve 2 por apenas R$ ${totalComDesconto.toFixed(2).replace('.', ',')}`;
+    });
+  </script>
+</body>
+</html>

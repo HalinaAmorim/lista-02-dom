@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lan House do Aeroporto</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    label { display: block; margin-top: 10px; }
+    #resultado { margin-top: 20px; font-weight: bold; color: blue; }
+  </style>
+</head>
+<body>
+  <h2>Lan House do Aeroporto</h2>
+
+  <form id="formLanhouse">
+    <label>Valor a cada 15 minutos (R$):
+      <input type="number" id="valor" step="0.01" required>
+    </label>
+
+    <label>Tempo de uso (minutos):
+      <input type="number" id="tempo" required>
+    </label>
+
+    <button type="submit">Calcular Valor</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    const form = document.getElementById('formLanhouse');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); 
+      const valor = parseFloat(document.getElementById('valor').value);
+      const tempo = parseInt(document.getElementById('tempo').value);
+
+      if (isNaN(valor) || valor <= 0 || isNaN(tempo) || tempo <= 0) {
+        alert('Preencha todos os campos com valores válidos!');
+        return;
+      }
+
+      
+      const blocos = Math.ceil(tempo / 15);
+      const total = blocos * valor;
+
+      const resultado = document.getElementById('resultado');
+      resultado.textContent = `Tempo total: ${tempo} minutos (${blocos} bloco(s) de 15 min). Valor a pagar: R$ ${total.toFixed(2).replace('.', ',')}`;
+    });
+  </script>
+</body>
+</html>

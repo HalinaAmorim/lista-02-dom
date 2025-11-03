@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Promoção no Supermercado</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    label { display: block; margin-top: 10px; }
+    #resultado { margin-top: 20px; font-weight: bold; color: green; }
+  </style>
+</head>
+<body>
+  <h2>Promoção no Supermercado</h2>
+
+  <form id="formSupermercado">
+    <label>Descrição do produto:
+      <input type="text" id="produto" required>
+    </label>
+
+    <label>Preço unitário (R$):
+      <input type="number" id="preco" step="0.01" required>
+    </label>
+
+    <button type="submit">Ver Promoção</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    const form = document.getElementById('formSupermercado');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const produto = document.getElementById('produto').value;
+      const preco = parseFloat(document.getElementById('preco').value);
+
+      if (isNaN(preco) || preco <= 0) {
+        alert('Digite um preço válido!');
+        return;
+      }
+
+      
+      const precoDesconto = preco / 2;
+      const total = (2 * preco) + precoDesconto;
+
+      const resultado = document.getElementById('resultado');
+      resultado.innerHTML = `
+        Promoção de ${produto}:<br>
+        Leve 3 e pague 2 por R$ ${preco.toFixed(2).replace('.', ',')} + 1 por R$ ${precoDesconto.toFixed(2).replace('.', ',')}<br>
+        <br>
+        <strong>Total: R$ ${total.toFixed(2).replace('.', ',')}</strong>
+      `;
+    });
+  </script>
+</body>
+</html>
+
